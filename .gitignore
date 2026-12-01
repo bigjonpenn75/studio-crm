@@ -26,3 +26,9 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 error_log
+
+# Created by cPanel inside the document root
+/public/cgi-bin
+/public/.well-known
+/public/error_log
+.htaccess.bak
