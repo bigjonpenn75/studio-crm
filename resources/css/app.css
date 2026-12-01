@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+[x-cloak] { display: none !important; }
+
+/* Form controls get a consistent border/focus without the Tailwind forms plugin. */
+@layer base {
+    input[type='text'], input[type='search'], input[type='email'], input[type='password'], input[type='number'],
+    input[type='date'], input[type='time'], input[type='tel'], select, textarea {
+        @apply rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm;
+    }
+    input:focus, select:focus, textarea:focus { @apply border-emerald-500 outline-none ring-2 ring-emerald-500/30; }
+    th, td { @apply px-3 py-2 align-top; }
+}

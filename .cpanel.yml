@@ -1,0 +1,24 @@
+---
+# cPanel Git Version Control deployment.
+#
+# Set-up (once):
+#   1. cPanel → Git Version Control → Create → clone git@github.com:bigjonpenn75/studio-crm.git
+#      into  repositories/studio-crm  (add the deploy key cPanel shows to the GitHub repo).
+#   2. Point the bookings.alaise.co.uk document root at  repositories/studio-crm/public
+#   3. Create  repositories/studio-crm/.env  from .env.example (APP_KEY via `php artisan key:generate`).
+#   4. Make sure PHP below points at the EasyApache PHP 8.5 binary.
+#
+# Every later release: cPanel → Git Version Control → Manage → Pull or Deploy →
+# "Update from Remote" then "Deploy HEAD Commit".
+deployment:
+  tasks:
+    - export PHP=/opt/cpanel/ea-php85/root/usr/bin/php
+    - export COMPOSER=/usr/local/bin/composer
+    - export DEPLOYPATH=$HOME/repositories/studio-crm
+    - cd $DEPLOYPATH
+    - $PHP $COMPOSER install --no-dev --optimize-autoloader --no-interaction --no-progress
+    - $PHP artisan migrate --force
+    - $PHP artisan storage:link || true
+    - $PHP artisan optimize
+    - $PHP artisan view:cache
+    - chmod -R ug+rwX storage bootstrap/cache
